@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="Windows RunAs Launcher" Manufacturer="Clutch Industries"
+           Language="1033" Version="$(var.Version)" UpgradeCode="9C398014-99D5-41B8-B485-23E5236E9A71">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine"/>
+    <Condition Message="Install Windows RunAs Launcher for everyone who uses this computer.">ALLUSERS=1</Condition>
+    <MediaTemplate EmbedCab="yes"/>
+    <MajorUpgrade AllowSameVersionUpgrades="yes"
+                  DowngradeErrorMessage="A newer version of Windows RunAs Launcher is already installed."/>
+    <Icon Id="Launcher.ico" SourceFile="Launcher.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="Launcher.ico"/>
+    <Binary Id="SetupIcon" SourceFile="Launcher.ico"/>
+    <UIRef Id="SetupUI"/>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramMenuFolder"/>
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="InstallFolder" Name="Windows RunAs Launcher">
+          <Component Id="Application" Guid="3DDA63D8-8351-4CBC-A27F-0ECB5AC99E0B" Win64="yes">
+            <File Id="LauncherExe" Source="publish/WindowsRunAsLauncher.exe" KeyPath="yes"/>
+            <Shortcut Id="StartMenu" Directory="ProgramMenuFolder" Name="Windows RunAs Launcher"
+                      Target="[#LauncherExe]" WorkingDirectory="InstallFolder"/>
+            <RemoveFolder Id="InstallDirectory" On="uninstall"/>
+          </Component>
+        </Directory>
+      </Directory>
+    </Directory>
+    <Feature Id="Main" Title="Windows RunAs Launcher" Level="1">
+      <ComponentRef Id="Application"/>
+    </Feature>
+    <CustomAction Id="OpenLauncher" FileKey="LauncherExe" ExeCommand="" Return="asyncNoWait"/>
+  </Product>
+  <Fragment>
+    <?include Setup.wxi ?>
+  </Fragment>
+</Wix>

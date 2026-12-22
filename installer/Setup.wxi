@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Include xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <UI Id="SetupUI">
+    <TextStyle Id="Body" FaceName="Segoe UI" Size="9"/>
+    <TextStyle Id="Heading" FaceName="Segoe UI" Size="14" Bold="yes" Red="16" Green="47" Blue="72"/>
+    <TextStyle Id="WixUI_Font_Title" FaceName="Segoe UI" Size="9" Bold="yes"/>
+    <TextStyle Id="WixUI_Font_Bigger" FaceName="Segoe UI" Size="12"/>
+    <Property Id="DefaultUIFont" Value="Body"/>
+    <DialogRef Id="ErrorDlg"/>
+    <DialogRef Id="FilesInUse"/>
+    <DialogRef Id="MsiRMFilesInUse"/>
+    <DialogRef Id="FatalError"/>
+    <DialogRef Id="UserExit"/>
+
+    <Dialog Id="InstallDlg" Width="370" Height="190" Title="[ProductName] Setup">
+      <Control Id="Install" Type="PushButton" X="198" Y="152" Width="76" Height="22" Default="yes" ElevationShield="yes" Text="&amp;Install">
+        <Publish Property="OpenOnFinish" Value="1" Order="1"/>
+        <Publish Event="EndDialog" Value="Return" Order="2"/>
+      </Control>
+      <Control Id="Logo" Type="Icon" X="18" Y="16" Width="36" Height="36" IconSize="48" FixedSize="yes" Text="SetupIcon"/>
+      <Control Id="Title" Type="Text" X="66" Y="15" Width="285" Height="23" Text="{\Heading}[ProductName]"/>
+      <Control Id="Version" Type="Text" X="66" Y="39" Width="285" Height="15" Text="[Manufacturer]   /   Version [ProductVersion]"/>
+      <Control Id="Intro" Type="Text" X="20" Y="68" Width="330" Height="30"
+               Text="Open your apps with the account you choose. Create desktop shortcuts for apps you use often."/>
+      <Control Id="Scope" Type="Text" X="20" Y="101" Width="330" Height="35"
+               Text="Setup installs the launcher for everyone on this computer. Each person has their own apps and saved sign-ins."/>
+      <Control Id="Cancel" Type="PushButton" X="282" Y="152" Width="68" Height="22" Cancel="yes" Text="Cancel">
+        <Publish Event="EndDialog" Value="Exit"/>
+      </Control>
+    </Dialog>
+
+    <Dialog Id="MaintenanceDlg" Width="370" Height="190" Title="[ProductName] Setup">
+      <Control Id="Repair" Type="PushButton" X="20" Y="70" Width="80" Height="22" Default="yes" Text="&amp;Repair">
+        <Publish Event="ReinstallMode" Value="amus" Order="1"/>
+        <Publish Event="Reinstall" Value="ALL" Order="2"/>
+        <Publish Property="OpenOnFinish" Value="1" Order="3"/>
+        <Publish Event="EndDialog" Value="Return" Order="4"/>
+      </Control>
+      <Control Id="Title" Type="Text" X="20" Y="16" Width="330" Height="24" Text="{\Heading}[ProductName]"/>
+      <Control Id="Version" Type="Text" X="20" Y="42" Width="330" Height="20" Text="Version [ProductVersion] is installed. Close the launcher before continuing."/>
+      <Control Id="RepairInfo" Type="Text" X="112" Y="70" Width="236" Height="29"
+               Text="Restore missing files and the Start menu shortcut."/>
+      <Control Id="Uninstall" Type="PushButton" X="20" Y="107" Width="80" Height="22" Text="&amp;Uninstall">
+        <Publish Event="NewDialog" Value="ConfirmRemoveDlg"/>
+      </Control>
+      <Control Id="RemoveInfo" Type="Text" X="112" Y="107" Width="236" Height="29"
+               Text="Remove the launcher for everyone on this computer."/>
+      <Control Id="Cancel" Type="PushButton" X="282" Y="152" Width="68" Height="22" Cancel="yes" Text="Cancel">
+        <Publish Event="EndDialog" Value="Exit"/>
+      </Control>
+    </Dialog>
+
+    <Dialog Id="ConfirmRemoveDlg" Width="370" Height="190" Title="[ProductName] Setup">
+      <Control Id="Back" Type="PushButton" X="20" Y="152" Width="68" Height="22" Default="yes" Text="&amp;Back">
+        <Publish Event="NewDialog" Value="MaintenanceDlg"/>
+      </Control>
+      <Control Id="Title" Type="Text" X="20" Y="20" Width="330" Height="26" Text="{\Heading}Uninstall the launcher?"/>
+      <Control Id="Info" Type="Text" X="20" Y="57" Width="330" Height="38"
+               Text="This removes the launcher for everyone. Programs you added will stay installed. Desktop shortcuts made by the launcher will stop working."/>
+      <Control Id="Keep" Type="Text" X="20" Y="101" Width="330" Height="38"
+               Text="Each person's app list and saved sign-ins will stay on this computer. To delete saved accounts, remove them in the launcher first."/>
+      <Control Id="Remove" Type="PushButton" X="198" Y="152" Width="76" Height="22" Text="&amp;Uninstall">
+        <Publish Event="Remove" Value="ALL" Order="1"/>
+        <Publish Event="EndDialog" Value="Return" Order="2"/>
+      </Control>
+      <Control Id="Cancel" Type="PushButton" X="282" Y="152" Width="68" Height="22" Cancel="yes" Text="Cancel">
+        <Publish Event="EndDialog" Value="Exit"/>
+      </Control>
+    </Dialog>
+
+    <Dialog Id="ProgressDlg" Width="370" Height="190" Title="[ProductName] Setup" Modeless="yes">
+      <Control Id="Cancel" Type="PushButton" X="282" Y="152" Width="68" Height="22" Default="yes" Cancel="yes" Text="Cancel">
+        <Publish Event="SpawnDialog" Value="CancelDlg"/>
+      </Control>
+      <Control Id="Title" Type="Text" X="20" Y="20" Width="330" Height="26" Text="{\Heading}[ProductName]"/>
+      <Control Id="Info" Type="Text" X="20" Y="68" Width="330" Height="23" Text="Please wait while Windows applies your changes."/>
+      <Control Id="Bar" Type="ProgressBar" X="20" Y="96" Width="330" Height="12" Text="Progress">
+        <Subscribe Event="SetProgress" Attribute="Progress"/>
+      </Control>
+    </Dialog>
+
+    <Dialog Id="ExitDialog" Width="370" Height="190" Title="[ProductName] Setup">
+      <Control Id="Finish" Type="PushButton" X="282" Y="152" Width="68" Height="22" Default="yes" Cancel="yes" Text="&amp;Finish">
+        <Publish Event="DoAction" Value="OpenLauncher" Condition="OpenOnFinish" Order="1"/>
+        <Publish Event="EndDialog" Value="Return" Order="2"/>
+      </Control>
+      <Control Id="Logo" Type="Icon" X="18" Y="16" Width="36" Height="36" IconSize="48" FixedSize="yes" Text="SetupIcon"/>
+      <Control Id="Title" Type="Text" X="66" Y="22" Width="285" Height="24" Text="{\Heading}Setup complete"/>
+      <Control Id="Ready" Type="Text" X="20" Y="70" Width="330" Height="48" Hidden="yes"
+               ShowCondition="OpenOnFinish" Text="[ProductName] is ready. Choose Finish to open the launcher."/>
+      <Control Id="Removed" Type="Text" X="20" Y="70" Width="330" Height="48" Hidden="yes"
+               ShowCondition="REMOVE OR &amp;Main=2" Text="[ProductName] has been uninstalled."/>
+    </Dialog>
+
+    <InstallUISequence>
+      <Show Dialog="InstallDlg" Sequence="1210" Condition="NOT Installed AND NOT RESUME AND NOT REMOVE"/>
+      <Show Dialog="MaintenanceDlg" Sequence="1220" Condition="Installed AND NOT RESUME AND NOT Preselected AND NOT REMOVE AND NOT REINSTALL"/>
+      <Show Dialog="ProgressDlg" Before="ExecuteAction"/>
+      <Show Dialog="ExitDialog" OnExit="success"/>
+    </InstallUISequence>
+    <AdminUISequence>
+      <Show Dialog="ExitDialog" OnExit="success"/>
+    </AdminUISequence>
+  </UI>
+</Include>

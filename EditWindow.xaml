@@ -1,0 +1,44 @@
+<Window x:Class="WindowsRunAsLauncher.EditWindow" x:ClassModifier="internal"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="App settings" Width="580" Height="665" MinWidth="490" MinHeight="455"
+    WindowStartupLocation="CenterOwner" Background="White">
+    <DockPanel Margin="24">
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
+            <Button DockPanel.Dock="Right" Content="Save app" Style="{StaticResource Primary}" IsDefault="True" Click="Save"/>
+            <Button DockPanel.Dock="Right" Content="Cancel" IsCancel="True" Margin="0,0,10,0"/>
+            <Button x:Name="RemoveButton" HorizontalAlignment="Left" Content="Remove app" Foreground="#9F302B" Click="Remove"/>
+        </DockPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,8,0">
+                <TextBlock x:Name="Heading" Style="{StaticResource Title}"/>
+                <TextBlock Text="Application" Style="{StaticResource Label}"/>
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="Browse…" Click="Browse" Margin="8,0,0,0"/>
+                    <TextBox x:Name="FilePath"/>
+                </DockPanel>
+                <TextBlock Text="Name on the tile" Style="{StaticResource Label}"/>
+                <TextBox x:Name="Label" MaxLength="90"/>
+                <TextBlock Text="Arguments (optional)" Style="{StaticResource Label}"/>
+                <TextBox x:Name="Arguments"/>
+                <TextBlock Text="Keep quotes around paths with spaces. Leave passwords out of this field." Style="{StaticResource Hint}"/>
+                <TextBlock Text="How to sign in" Style="{StaticResource Label}"/>
+                <ComboBox x:Name="Mode" SelectionChanged="ModeChanged">
+                    <ComboBoxItem Content="My current Windows account"/>
+                    <ComboBoxItem Content="Run as another Windows user"/>
+                    <ComboBoxItem Content="Network only (runas /netonly)"/>
+                </ComboBox>
+                <TextBlock x:Name="Explanation" Style="{StaticResource Hint}"/>
+                <StackPanel x:Name="AccountPanel">
+                    <TextBlock Text="Saved account" Style="{StaticResource Label}"/>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="Accounts…" Click="Accounts" Margin="8,0,0,0"/>
+                        <ComboBox x:Name="AccountPicker" SelectedValuePath="Id" DisplayMemberPath="Display"/>
+                    </DockPanel>
+                </StackPanel>
+                <CheckBox x:Name="Elevate" Content="Ask for administrator approval before starting" Margin="0,18,0,0"/>
+                <TextBlock x:Name="ElevationHint" Style="{StaticResource Hint}"/>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>
