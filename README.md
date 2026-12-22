@@ -28,6 +28,8 @@ Run the MSI again to repair or uninstall. Uninstall leaves desktop shortcuts and
 
 ## Build and release
 
-Use the .NET 10 SDK and `wixl` with its UI extension on Linux. Run `bash build.sh v0.1.0` from the repository root. The self-contained Windows x64 executable and MSI are written to `publish/`.
+Use the .NET 10 SDK and `wixl` with its UI extension on Linux. Run `bash build.sh v0.1.0` from the repository root for an unsigned local build of the Windows x64 executable and MSI in `publish/`.
 
 Push a tag in the form `vN.N.N` to [build and publish the MSI to GitHub Releases](.github/workflows/release.yml). Use decimal numbers without leading zeros. The [build script](build.sh) checks the version limits.
+
+Releases require [timestamped signatures](.github/workflows/sign.yml) on the launcher and MSI. Keep the [signing environment](https://github.com/ClutchIndustries/windows-runas-launcher/settings/environments) restricted to release tags. The shared Entra app needs a [federated credential](https://docs.github.com/en/actions/reference/security/oidc#immutable-subject-claims) for this repository and environment, with [signing permission](https://learn.microsoft.com/en-us/azure/artifact-signing/tutorial-assign-roles) scoped to the certificate profile.
