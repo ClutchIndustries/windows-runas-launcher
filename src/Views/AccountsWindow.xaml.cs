@@ -1,7 +1,8 @@
 using System.Windows;
 using System.Windows.Controls;
+using WindowsRunAsLauncher.Services;
 
-namespace WindowsRunAsLauncher;
+namespace WindowsRunAsLauncher.Views;
 
 internal partial class AccountsWindow : Window
 {

@@ -28,4 +28,4 @@ Run the MSI again to repair or uninstall. Uninstall leaves desktop shortcuts and
 
 ## Build
 
-Use the .NET 10 SDK and `wixl` with its UI extension on Linux. Run `bash installer/build.sh v0.1.0` from the repository root. The self-contained Windows x64 executable and MSI are written to `publish/`.
+Use the .NET 10 SDK and `wixl` with its UI extension on Linux. Run `bash src-installer/build.sh v0.1.0` from the repository root. The self-contained Windows x64 executable and MSI are written to `publish/`.

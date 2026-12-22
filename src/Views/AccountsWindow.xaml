@@ -1,4 +1,4 @@
-<Window x:Class="WindowsRunAsLauncher.AccountsWindow" x:ClassModifier="internal"
+<Window x:Class="WindowsRunAsLauncher.Views.AccountsWindow" x:ClassModifier="internal"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="Saved accounts" Width="755" Height="490" MinWidth="670" MinHeight="445"

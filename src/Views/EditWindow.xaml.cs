@@ -1,8 +1,9 @@
 using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Win32;
+using WindowsRunAsLauncher.Services;
 
-namespace WindowsRunAsLauncher;
+namespace WindowsRunAsLauncher.Views;
 
 internal partial class EditWindow : Window
 {

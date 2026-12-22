@@ -7,9 +7,9 @@
     <MediaTemplate EmbedCab="yes"/>
     <MajorUpgrade AllowSameVersionUpgrades="yes"
                   DowngradeErrorMessage="A newer version of Windows RunAs Launcher is already installed."/>
-    <Icon Id="Launcher.ico" SourceFile="Launcher.ico"/>
+    <Icon Id="Launcher.ico" SourceFile="src/Assets/Launcher.ico"/>
     <Property Id="ARPPRODUCTICON" Value="Launcher.ico"/>
-    <Binary Id="SetupIcon" SourceFile="Launcher.ico"/>
+    <Binary Id="SetupIcon" SourceFile="src/Assets/Launcher.ico"/>
     <UIRef Id="SetupUI"/>
     <Directory Id="TARGETDIR" Name="SourceDir">
       <Directory Id="ProgramMenuFolder"/>

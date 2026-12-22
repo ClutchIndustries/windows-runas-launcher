@@ -10,7 +10,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Product>Windows RunAs Launcher</Product>
     <Company>Clutch Industries</Company>
-    <ApplicationIcon>Launcher.ico</ApplicationIcon>
+    <ApplicationIcon>Assets/Launcher.ico</ApplicationIcon>
     <Version>0.1.0</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>

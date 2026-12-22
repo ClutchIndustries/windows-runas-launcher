@@ -7,7 +7,7 @@ using System.Security.Principal;
 using System.Text;
 using Microsoft.Win32.SafeHandles;
 
-namespace WindowsRunAsLauncher;
+namespace WindowsRunAsLauncher.Services;
 
 internal static class Elevation
 {

@@ -1,4 +1,4 @@
-<Window x:Class="WindowsRunAsLauncher.EditWindow" x:ClassModifier="internal"
+<Window x:Class="WindowsRunAsLauncher.Views.EditWindow" x:ClassModifier="internal"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="App settings" Width="580" Height="665" MinWidth="490" MinHeight="455"

@@ -1,5 +1,7 @@
 using System.ComponentModel;
 using System.Windows;
+using WindowsRunAsLauncher.Services;
+using WindowsRunAsLauncher.Views;
 
 namespace WindowsRunAsLauncher;
 
