@@ -16,13 +16,21 @@
     <Binary Id="SetupIcon" SourceFile="src/Assets/Launcher.ico"/>
     <UIRef Id="SetupUI"/>
     <Directory Id="TARGETDIR" Name="SourceDir">
-      <Directory Id="ProgramMenuFolder"/>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ClutchMenuFolder" Name="Clutch Industries">
+          <Component Id="MenuShortcut" Guid="CC4DAC73-0F79-41A6-A071-40AE74B35E23" Win64="yes">
+            <Shortcut Id="StartMenu" Directory="ClutchMenuFolder" Name="Clutch RunAs Launcher"
+                      Target="[#LauncherExe]" WorkingDirectory="InstallFolder"/>
+            <RegistryValue Root="HKLM" Key="Software\Clutch Industries\Clutch RunAs Launcher"
+                           Name="StartMenu" Type="integer" Value="1" KeyPath="yes"/>
+            <RemoveFolder Id="RemoveClutchMenu" On="uninstall"/>
+          </Component>
+        </Directory>
+      </Directory>
       <Directory Id="ProgramFiles64Folder">
         <Directory Id="InstallFolder" Name="Windows RunAs Launcher">
           <Component Id="Application" Guid="3DDA63D8-8351-4CBC-A27F-0ECB5AC99E0B" Win64="yes">
             <File Id="LauncherExe" Source="publish/WindowsRunAsLauncher.exe" KeyPath="yes"/>
-            <Shortcut Id="StartMenu" Directory="ProgramMenuFolder" Name="Clutch RunAs Launcher"
-                      Target="[#LauncherExe]" WorkingDirectory="InstallFolder"/>
             <RemoveFolder Id="InstallDirectory" On="uninstall"/>
           </Component>
         </Directory>
@@ -30,6 +38,7 @@
     </Directory>
     <Feature Id="Main" Title="Clutch RunAs Launcher" Level="1">
       <ComponentRef Id="Application"/>
+      <ComponentRef Id="MenuShortcut"/>
     </Feature>
     <CustomAction Id="OpenLauncher" FileKey="LauncherExe" ExeCommand="" Return="asyncNoWait"/>
   </Product>
