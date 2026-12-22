@@ -24,7 +24,7 @@ The library and passwords use [Windows Data Protection](https://learn.microsoft.
 
 A shortcut refers to the app by ID and uses the latest settings. Removing an app leaves any shortcuts unusable. Unrecognized or invalid entries are skipped and omitted on the next save.
 
-Run the MSI again to repair or uninstall. Uninstall leaves desktop shortcuts and the per-user library in place. To erase the library, close the launcher and delete `%LOCALAPPDATA%\Clutch Industries\Windows RunAs Launcher\library.dat` in that Windows profile.
+Run the MSI again to repair or uninstall. Uninstall leaves desktop shortcuts and the per-user library in place. To erase the library, close the launcher and delete `%APPDATA%\ClutchFrontier\WindowsRunasLauncher\config.dat` in that Windows profile.
 
 ## Build and release
 

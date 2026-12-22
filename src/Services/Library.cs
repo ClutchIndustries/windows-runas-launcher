@@ -77,9 +77,9 @@ internal record LaunchItem(Guid Id, string Name, string Path, string Arguments, 
 internal sealed record Library(Account[] Accounts, LaunchItem[] Apps)
 {
     private static readonly string Folder = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "Clutch Industries", "Windows RunAs Launcher");
-    private static readonly string FileName = Path.Combine(Folder, "library.dat");
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+        "ClutchFrontier", "WindowsRunasLauncher");
+    private static readonly string FileName = Path.Combine(Folder, "config.dat");
     private static readonly JsonSerializerOptions Options = new()
     {
         RespectRequiredConstructorParameters = true,
