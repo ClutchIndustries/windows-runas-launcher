@@ -1,4 +1,4 @@
-# Windows RunAs Launcher
+# Clutch RunAs Launcher
 
 Launch Windows applications from a grid or a desktop shortcut. Each app can have its own arguments, account and administrator approval setting. The x64 MSI installs the launcher for everyone on the computer. Each Windows user has a separate library.
 
@@ -30,6 +30,8 @@ Run the MSI again to repair or uninstall. Uninstall leaves desktop shortcuts and
 
 Use the .NET 10 SDK and `wixl` with its UI extension on Linux. Run `bash build.sh v0.1.0` from the repository root for an unsigned local build of the Windows x64 executable and MSI in `publish/`.
 
-Push a tag in the form `vN.N.N` to [build and publish the MSI to GitHub Releases](.github/workflows/release.yml). Use decimal numbers without leading zeros. The [build script](build.sh) checks the version limits.
+Push a tag such as `v1.2.3` for a signed [release](.github/workflows/release.yml) or `v1.2.3-rc.1` for an unsigned prerelease. The [build script](build.sh) validates tag and Windows Installer version limits. Verify a manual download with `sha256sum -c <installer>.msi.sha256` from the directory containing both files.
 
-Releases require [timestamped signatures](.github/workflows/sign.yml) on the launcher and MSI. Keep the [signing environment](https://github.com/ClutchIndustries/windows-runas-launcher/settings/environments) restricted to release tags. The shared Entra app needs a [federated credential](https://docs.github.com/en/actions/reference/security/oidc#immutable-subject-claims) for this repository and environment, with [signing permission](https://learn.microsoft.com/en-us/azure/artifact-signing/tutorial-assign-roles) scoped to the certificate profile.
+**About → Update** verifies the MSI before starting Windows Installer. Stable builds offer stable updates only. Prerelease builds also offer newer prereleases. Use a new tag for each build because Windows Installer treats prereleases and their final release as the same numeric version.
+
+Stable releases require [timestamped signatures](.github/workflows/sign.yml) on the launcher and MSI. Keep the [signing environment](https://github.com/ClutchIndustries/windows-runas-launcher/settings/environments) restricted to release tags. The shared Entra app needs a [federated credential](https://docs.github.com/en/actions/reference/security/oidc#immutable-subject-claims) for this repository and environment, with [signing permission](https://learn.microsoft.com/en-us/azure/artifact-signing/tutorial-assign-roles) scoped to the certificate profile.

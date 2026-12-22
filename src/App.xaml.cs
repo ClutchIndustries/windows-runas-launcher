@@ -18,7 +18,7 @@ public partial class App : Application
                     using (var editLock = new Mutex(false, @"Local\Clutch.WindowsRunAsLauncher.Editor", out bool first))
                     {
                         if (first) new MainWindow(Library.Load()).ShowDialog();
-                        else MessageBox.Show("Windows RunAs Launcher is already open.", "Windows RunAs Launcher");
+                        else MessageBox.Show("Clutch RunAs Launcher is already open.", "Clutch RunAs Launcher");
                     }
                     break;
                 case ["--launch", var key] when Guid.TryParseExact(key, "N", out var id):
@@ -28,7 +28,7 @@ public partial class App : Application
                     Elevation.Receive(ticket, path);
                     break;
                 default:
-                    throw new ArgumentException("Open Windows RunAs Launcher and create a new shortcut for this app.");
+                    throw new ArgumentException("Open Clutch RunAs Launcher and create a new shortcut for this app.");
             }
             Shutdown();
         }
@@ -50,6 +50,6 @@ public partial class App : Application
             System.Security.Cryptography.CryptographicException => "Windows couldn't unlock your saved data. Check that you're using the Windows profile that saved it.",
             _ => ex.Message
         };
-        MessageBox.Show(message, "Windows RunAs Launcher", MessageBoxButton.OK, MessageBoxImage.Warning);
+        MessageBox.Show(message, "Clutch RunAs Launcher", MessageBoxButton.OK, MessageBoxImage.Warning);
     }
 }

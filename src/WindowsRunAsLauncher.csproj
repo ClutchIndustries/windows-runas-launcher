@@ -8,7 +8,8 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Product>Windows RunAs Launcher</Product>
+    <Product>Clutch RunAs Launcher</Product>
+    <AssemblyTitle>$(Product)</AssemblyTitle>
     <Company>Clutch Industries</Company>
     <ApplicationIcon>Assets/Launcher.ico</ApplicationIcon>
     <Version>0.1.0</Version>

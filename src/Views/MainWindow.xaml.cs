@@ -19,6 +19,23 @@ internal partial class MainWindow : Window
         _library = library;
         InitializeComponent();
         Refresh();
+        var timer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromHours(6) };
+        timer.Tick += async (_, _) => await Updates.CheckAsync();
+        Updates.Changed += ShowUpdate;
+        Closed += (_, _) =>
+        {
+            timer.Stop();
+            Updates.Changed -= ShowUpdate;
+        };
+        timer.Start();
+        _ = Updates.CheckAsync();
+    }
+
+    internal void ShowUpdate()
+    {
+        var update = Updates.Available;
+        UpdateMessage.Text = update == null ? "" : $"Update available · {update.Version}  ";
+        UpdateBar.Visibility = update == null ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private static ImageSource ReadIcon(string path)

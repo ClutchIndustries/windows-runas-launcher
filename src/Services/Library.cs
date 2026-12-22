@@ -147,5 +147,5 @@ internal sealed record Library(Account[] Accounts, LaunchItem[] Apps)
     }
 
     internal LaunchItem Find(Guid id) => Apps.SingleOrDefault(a => a.Id == id)
-        ?? throw new InvalidOperationException("This app is no longer available. Open Windows RunAs Launcher to check your apps.");
+        ?? throw new InvalidOperationException("This app is no longer available. Open Clutch RunAs Launcher to check your apps.");
 }
