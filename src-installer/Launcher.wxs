@@ -7,6 +7,10 @@
     <MediaTemplate EmbedCab="yes"/>
     <MajorUpgrade AllowSameVersionUpgrades="yes"
                   DowngradeErrorMessage="A newer version of Windows RunAs Launcher is already installed."/>
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/ClutchIndustries/windows-runas-launcher"/>
+    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/ClutchIndustries/windows-runas-launcher/releases/latest"/>
+    <Property Id="ARPCONTACT" Value="support@clutchfrontier.com"/>
+    <Property Id="ARPHELPTELEPHONE" Value="+1 (503) 967-5228"/>
     <Icon Id="Launcher.ico" SourceFile="src/Assets/Launcher.ico"/>
     <Property Id="ARPPRODUCTICON" Value="Launcher.ico"/>
     <Binary Id="SetupIcon" SourceFile="src/Assets/Launcher.ico"/>

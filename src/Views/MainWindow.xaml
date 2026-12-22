@@ -7,6 +7,9 @@
         <Border Background="#102F48" DockPanel.Dock="Top" Padding="28,23">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock VerticalAlignment="Center" Margin="0,0,18,0">
+                        <Hyperlink Foreground="#94E9DC" Click="About">About</Hyperlink>
+                    </TextBlock>
                     <Button Content="Accounts" Click="Accounts" Margin="0,0,10,0"/>
                     <Button Content="+  Add app" Click="Add" FontWeight="SemiBold" Background="#62E1CF" Foreground="#102F48"/>
                 </StackPanel>

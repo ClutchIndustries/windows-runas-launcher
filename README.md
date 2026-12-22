@@ -26,6 +26,8 @@ A shortcut refers to the app by ID and uses the latest settings. Removing an app
 
 Run the MSI again to repair or uninstall. Uninstall leaves desktop shortcuts and the per-user library in place. To erase the library, close the launcher and delete `%LOCALAPPDATA%\Clutch Industries\Windows RunAs Launcher\library.dat` in that Windows profile.
 
-## Build
+## Build and release
 
-Use the .NET 10 SDK and `wixl` with its UI extension on Linux. Run `bash src-installer/build.sh v0.1.0` from the repository root. The self-contained Windows x64 executable and MSI are written to `publish/`.
+Use the .NET 10 SDK and `wixl` with its UI extension on Linux. Run `bash build.sh v0.1.0` from the repository root. The self-contained Windows x64 executable and MSI are written to `publish/`.
+
+Push a tag in the form `vN.N.N` to [build and publish the MSI to GitHub Releases](.github/workflows/release.yml). Use decimal numbers without leading zeros. The [build script](build.sh) checks the version limits.

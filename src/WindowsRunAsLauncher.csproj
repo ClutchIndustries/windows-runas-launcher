@@ -15,6 +15,7 @@
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
   <ItemGroup>
+    <Resource Include="Assets/Launcher.ico"/>
     <Using Remove="System.Windows.Forms"/>
     <Using Remove="System.Drawing"/>
     <Using Include="System.IO"/>

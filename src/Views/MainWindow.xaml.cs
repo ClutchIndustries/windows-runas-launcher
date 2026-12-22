@@ -81,6 +81,9 @@ internal partial class MainWindow : Window
         finally { IsEnabled = true; }
     }
 
+    private void About(object sender, RoutedEventArgs e) =>
+        new AboutWindow { Owner = this }.ShowDialog();
+
     private void Accounts(object sender, RoutedEventArgs e)
     {
         var dialog = new AccountsWindow(_library) { Owner = this };
