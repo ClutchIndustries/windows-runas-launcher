@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <?define LauncherPath="[InstallFolder]WindowsRunAsLauncher.exe" ?>
   <Product Id="*" Name="Clutch RunAs Launcher" Manufacturer="Clutch Industries"
            Language="1033" Version="$(var.Version)" UpgradeCode="9C398014-99D5-41B8-B485-23E5236E9A71">
     <Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine"/>
@@ -17,13 +18,13 @@
     <UIRef Id="SetupUI"/>
     <Directory Id="TARGETDIR" Name="SourceDir">
       <Directory Id="ProgramMenuFolder">
-        <Directory Id="ClutchMenuFolder" Name="Clutch Industries">
+        <Directory Id="ClutchMenuFolder" Name="CLUTCH~1|Clutch Industries">
           <Component Id="MenuShortcut" Guid="CC4DAC73-0F79-41A6-A071-40AE74B35E23" Win64="yes">
-            <Shortcut Id="StartMenu" Directory="ClutchMenuFolder" Name="Clutch RunAs Launcher"
-                      Target="[#LauncherExe]" WorkingDirectory="InstallFolder"/>
+            <CreateFolder/>
+            <Shortcut Id="StartMenu" Directory="ClutchMenuFolder" Name="RUNASLCH|Clutch RunAs Launcher"
+                      Target="$(var.LauncherPath)" WorkingDirectory="InstallFolder"/>
             <RegistryValue Root="HKLM" Key="Software\Clutch Industries\Clutch RunAs Launcher"
                            Name="StartMenu" Type="integer" Value="1" KeyPath="yes"/>
-            <RemoveFolder Id="RemoveClutchMenu" On="uninstall"/>
           </Component>
         </Directory>
       </Directory>
@@ -40,7 +41,8 @@
       <ComponentRef Id="Application"/>
       <ComponentRef Id="MenuShortcut"/>
     </Feature>
-    <CustomAction Id="OpenLauncher" FileKey="LauncherExe" ExeCommand="" Return="asyncNoWait"/>
+    <!-- Finish can run without a scheduled file action for LauncherExe. FileKey would raise MSI error 2753. -->
+    <CustomAction Id="OpenLauncher" Property="LauncherPath" ExeCommand="" Return="asyncNoWait"/>
   </Product>
   <Fragment>
     <?include Setup.wxi ?>

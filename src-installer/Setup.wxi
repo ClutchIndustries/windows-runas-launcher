@@ -31,7 +31,7 @@
 
     <Dialog Id="InstallDlg" Width="370" Height="190" Title="[ProductName] Setup">
       <Control Id="Install" Type="PushButton" X="198" Y="152" Width="76" Height="22" Default="yes" ElevationShield="yes" Text="&amp;Install">
-        <Publish Property="OpenOnFinish" Value="1" Order="1"/>
+        <Publish Property="LauncherPath" Value="$(var.LauncherPath)" Condition="InstallFolder" Order="1"/>
         <Publish Event="EndDialog" Value="Return" Order="2"/>
       </Control>
       <Control Id="Logo" Type="Icon" X="18" Y="16" Width="36" Height="36" IconSize="48" FixedSize="yes" Text="SetupIcon"/>
@@ -53,7 +53,7 @@
       <Control Id="Repair" Type="PushButton" X="20" Y="70" Width="80" Height="22" Default="yes" Text="&amp;Repair">
         <Publish Event="ReinstallMode" Value="amus" Order="1"/>
         <Publish Event="Reinstall" Value="ALL" Order="2"/>
-        <Publish Property="OpenOnFinish" Value="1" Order="3"/>
+        <Publish Property="LauncherPath" Value="$(var.LauncherPath)" Condition="InstallFolder" Order="3"/>
         <Publish Event="EndDialog" Value="Return" Order="4"/>
       </Control>
       <Control Id="Title" Type="Text" X="20" Y="16" Width="330" Height="24" Text="{\Heading}[ProductName]"/>
@@ -104,13 +104,13 @@
 
     <Dialog Id="ExitDialog" Width="370" Height="190" Title="[ProductName] Setup">
       <Control Id="Finish" Type="PushButton" X="282" Y="152" Width="68" Height="22" Default="yes" Cancel="yes" Text="&amp;Finish">
-        <Publish Event="DoAction" Value="OpenLauncher" Condition="OpenOnFinish" Order="1"/>
+        <Publish Event="DoAction" Value="OpenLauncher" Condition="LauncherPath" Order="1"/>
         <Publish Event="EndDialog" Value="Return" Order="2"/>
       </Control>
       <Control Id="Logo" Type="Icon" X="18" Y="16" Width="36" Height="36" IconSize="48" FixedSize="yes" Text="SetupIcon"/>
       <Control Id="Title" Type="Text" X="66" Y="22" Width="285" Height="24" Text="{\Heading}Setup complete"/>
       <Control Id="Ready" Type="Text" X="20" Y="70" Width="330" Height="48" Hidden="yes"
-               ShowCondition="OpenOnFinish" Text="[ProductName] is ready. Choose Finish to open the launcher."/>
+               ShowCondition="LauncherPath" Text="[ProductName] is ready. Choose Finish to open the launcher."/>
       <Control Id="Removed" Type="Text" X="20" Y="70" Width="330" Height="48" Hidden="yes"
                ShowCondition="REMOVE OR &amp;Main=2" Text="[ProductName] has been uninstalled."/>
     </Dialog>
