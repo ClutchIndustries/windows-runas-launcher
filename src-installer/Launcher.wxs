@@ -8,6 +8,8 @@
     <MediaTemplate EmbedCab="yes"/>
     <MajorUpgrade AllowSameVersionUpgrades="yes"
                   DowngradeErrorMessage="A newer version of Clutch RunAs Launcher is already installed."/>
+    <!-- Prereleases share a file version. Schedule the executable even when the old copy still exists at costing. -->
+    <Property Id="REINSTALLMODE" Value="amus"/>
     <Property Id="ARPURLINFOABOUT" Value="https://github.com/ClutchIndustries/windows-runas-launcher"/>
     <Property Id="ARPURLUPDATEINFO" Value="https://github.com/ClutchIndustries/windows-runas-launcher/releases/latest"/>
     <Property Id="ARPCONTACT" Value="support@clutchfrontier.com"/>
@@ -29,11 +31,13 @@
         </Directory>
       </Directory>
       <Directory Id="ProgramFiles64Folder">
-        <Directory Id="InstallFolder" Name="Windows RunAs Launcher">
-          <Component Id="Application" Guid="3DDA63D8-8351-4CBC-A27F-0ECB5AC99E0B" Win64="yes">
-            <File Id="LauncherExe" Source="publish/WindowsRunAsLauncher.exe" KeyPath="yes"/>
-            <RemoveFolder Id="InstallDirectory" On="uninstall"/>
-          </Component>
+        <Directory Id="ClutchFrontierFolder" Name="CLFRONT|ClutchFrontier">
+          <Directory Id="InstallFolder" Name="RUNASLCH|WindowsRunasLauncher">
+            <Component Id="Application" Guid="27576291-8C1B-404C-A63E-EF817CB5BAD4" Win64="yes">
+              <File Id="LauncherExe" Source="publish/WindowsRunAsLauncher.exe" DefaultVersion="$(var.Version).0" KeyPath="yes"/>
+              <RemoveFolder Id="InstallDirectory" On="uninstall"/>
+            </Component>
+          </Directory>
         </Directory>
       </Directory>
     </Directory>
